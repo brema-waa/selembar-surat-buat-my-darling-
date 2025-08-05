@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Romantic Surprise</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: #ffd6e8; /* pink muda */
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+    }
+    .heart {
+        position: absolute;
+        color: #fff;
+        font-size: 30px;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+        animation: fall 5s linear infinite;
+    }
+    @keyframes fall {
+        0% {transform: translateY(-50px) rotate(0deg); opacity: 1;}
+        100% {transform: translateY(110vh) rotate(360deg); opacity: 0;}
+    }
+    .center-text {
+        position: absolute;
+        top: 40%;
+        width: 100%;
+        text-align: center;
+        font-size: 2em;
+        color: #ff4081;
+        text-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+        font-weight: bold;
+        animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.8);}
+        to {opacity: 1; transform: scale(1);}
+    }
+    .envelope {
+        position: absolute;
+        bottom: 50px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 3em;
+        cursor: pointer;
+        animation: float 3s ease-in-out infinite;
+        text-shadow: 3px 3px 8px rgba(0,0,0,0.4);
+    }
+    @keyframes float {
+        0%,100% {transform: translateX(-50%) translateY(0);}
+        50% {transform: translateX(-50%) translateY(-10px);}
+    }
+    .flower {
+        position: absolute;
+        font-size: 24px;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+        animation: fly 3s ease-out forwards;
+    }
+    @keyframes fly {
+        0% {opacity: 0; transform: scale(0.5);}
+        50% {opacity: 1;}
+        100% {transform: translate(var(--x), var(--y)) scale(1.2); opacity: 0;}
+    }
+    .second-text {
+        position: absolute;
+        top: 60%;
+        width: 100%;
+        text-align: center;
+        font-size: 1.8em;
+        color: #d81b60;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+    }
+</style>
+</head>
+<body>
+    <div class="center-text">Kamu adalah rumah ternyaman bagiku ❤️</div>
+    <div class="second-text" id="secondText">Aku mencintaimu lebih dari kata-kata bisa ungkapkan 💕</div>
+    <div class="envelope" id="envelope">klik💌</div>
+
+<script>
+    // Generate hearts falling
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.textContent = '🤍';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 300);
+
+    const envelope = document.getElementById('envelope');
+    const secondText = document.getElementById('secondText');
+
+    envelope.addEventListener('click', () => {
+        for (let i = 0; i < 20; i++) {
+            const flower = document.createElement('div');
+            flower.classList.add('flower');
+            flower.textContent = '💐';
+            flower.style.left = envelope.offsetLeft + 'px';
+            flower.style.top = (window.innerHeight - 100) + 'px';
+            flower.style.setProperty('--x', (Math.random() * 200 - 100) + 'px');
+            flower.style.setProperty('--y', (Math.random() * -300 - 100) + 'px');
+            document.body.appendChild(flower);
+            setTimeout(() => flower.remove(), 3000);
+        }
+        setTimeout(() => {
+            secondText.style.opacity = 1;
+        }, 1500);
+    });
+</script>
+</body>
+</html>
